@@ -31,6 +31,6 @@ def validate_submission(data):
         cleaned[field] = value
 
     if not is_valid_url(cleaned["url"]):
-        return True, "OK"
+         return False, "Invalid submission URL."
 
     return True, "Valid submission."
