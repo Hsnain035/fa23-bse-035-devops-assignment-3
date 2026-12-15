@@ -36,7 +36,7 @@ class TestAssignmentSubmission(unittest.TestCase):
         self.assertEqual(len(saved), 1)
         self.assertEqual(saved[0]["regNumber"], "FA23-BSE-035")
 
-    def test_missing_registration_number_is_rejected(self):
+    def test_missing_registration_number_is_rejected(self):	
         response = self.client.post("/api/submissions", json=self._payload(regNumber=""))
         self.assertEqual(response.status_code, 400)
         self.assertEqual(self.client.get("/api/submissions").get_json(), [])
